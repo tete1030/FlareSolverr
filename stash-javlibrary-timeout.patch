@@ -1,6 +1,6 @@
 --- a/proxy.py
 +++ b/proxy.py
-@@ -194,7 +194,11 @@
+@@ -194,8 +194,12 @@
          payload["cookies"] = [
              {"name": name, "value": value} for name, value in cookies.items()
          ]
@@ -14,3 +14,4 @@
 +    response = requests.post(FLARESOLVERR_URL, json=payload, timeout=request_timeout)
      if response.status_code != 200:
          raise Exception(
+             f"FlareSolverr request failed with status code {response.status_code}: {response.text}"
