@@ -1,0 +1,16 @@
+--- a/proxy.py
++++ b/proxy.py
+@@ -194,7 +194,11 @@
+         payload["cookies"] = [
+             {"name": name, "value": value} for name, value in cookies.items()
+         ]
+-    # Solvers give up after 60 seconds by default, a shorter wait here would beat them to it
+-    response = requests.post(FLARESOLVERR_URL, json=payload, timeout=90)
++    # Leave enough time for the JavLibrary challenge and the browser startup.
++    request_timeout = 90
++    if urllib.parse.urlsplit(url).hostname in {"javlibrary.com", "www.javlibrary.com"}:
++        payload["maxTimeout"] = 95000
++        request_timeout = 127
++    response = requests.post(FLARESOLVERR_URL, json=payload, timeout=request_timeout)
+     if response.status_code != 200:
+         raise Exception(

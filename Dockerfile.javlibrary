@@ -1,0 +1,4 @@
+FROM flaresolverr/flaresolverr@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767
+
+LABEL org.opencontainers.image.source="https://github.com/tete1030/FlareSolverr"
+COPY src/flaresolverr_service.py /app/flaresolverr_service.py
